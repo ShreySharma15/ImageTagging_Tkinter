@@ -1,83 +1,46 @@
-# Image Tagging AI (Tkinter Version)
+# Image Tagging AI (Tkinter)
 
-**Image Tagging AI (Tkinter Version)** is a **desktop-based deep learning application** built using **TensorFlow** and **Tkinter**.  
-It allows users to **upload an image** and get **real-time predictions** of what the image contains — powered by a trained **Convolutional Neural Network (CNN)**.
+A desktop TensorFlow interface for classifying an uploaded image into one of
+the ten CIFAR-10 classes. The application resizes RGB images to 32×32 and shows
+the predicted class and confidence. A confidence cutoff is a UI heuristic,
+not a validated detector for images outside the dataset.
 
-This is the **offline GUI version** of the project, designed for users who prefer a simple, local interface instead of a web-based Streamlit app.
+## Local setup
 
----
+```sh
+git clone https://github.com/ShreySharma15/ImageTagging_Tkinter.git
+cd ImageTagging_Tkinter
+python -m venv .venv
+# Activate .venv for your shell before installing.
+python -m pip install -r requirements.txt
+```
 
-## Features
-- **Interactive Tkinter GUI** for selecting and tagging images  
-- **CNN model** trained using **TensorFlow/Keras**  
-- **Instant prediction results** on uploaded images  
-- **Offline application** (no need for Streamlit or hosting)  
-- Clean and minimal interface  
+Python must include working Tk/Tkinter support for your operating system.
+The `tk` pip entry in the existing requirements does not replace the OS/Python
+Tk runtime. The listed lower bounds are not a tested environment lock.
 
----
+Before running, place a trusted compatible **`cifar10_cnn_model.h5`** next to
+`image_classifier_app.py`. The model is absent from this repository and ignored
+by Git. A companion model and training notebook are available in
+[ImageClassifier](https://github.com/ShreySharma15/ImageClassifier).
+The expected input is normalized 32×32 RGB and the output is ten class scores.
+Check TensorFlow/model compatibility in the environment you select.
 
-## Model Details
-The model is a **Convolutional Neural Network (CNN)** trained on the **CIFAR-10 dataset**, which contains:
-- 60,000 images (32×32 pixels)
-- 10 classes: `airplane`, `automobile`, `bird`, `cat`, `deer`, `dog`, `frog`, `horse`, `ship`, `truck`
+```sh
+python image_classifier_app.py
+```
 
-The CNN includes:
-- Convolutional + MaxPooling layers  
-- Dropout regularization  
-- Dense layers with ReLU activation  
-- Softmax output for multi-class classification  
+Choose **Upload Image** to select a local PNG/JPEG image. The model file must
+already be present; no provider account or environment variables are required.
+Matplotlib and scikit-learn remain in the original requirements pending a
+separate dependency review; the inference script does not import them.
 
----
+## Files
 
-## Project Structure
-ImageTaggingAI-Tkinter/
+- `image_classifier_app.py`: actual application entry point.
+- `requirements.txt`: existing Python dependencies, unchanged.
+- `.gitignore`: excludes local models, data, environments and caches.
 
-│
+## Author
 
-├── image_tagging_app.py # Main Tkinter app file
-
-├── model.h5 # Trained CNN model
-
-├── requirements.txt # Dependencies
-
-├── README.md # Project documentation
-
-└── sample_images/ # Example test images
-
-
----
-
-## Installation & Setup (Run Locally)
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ShreySharma15/ImageTaggingAI-Tkinter.git
-   cd ImageTaggingAI-Tkinter
-
-2. **Install dependencies**
-    ```bash
-    pip install -r requirements.txt
-
-3. **Run the application**
-    ```bash
-    python image_tagging_app.py
-
----
-
-## Requirements
-- Python 3.8 or above
-- TensorFlow
-- Tkinter (pre-installed with Python)
-- NumPy
-- Pillow (for image handling)
-
----
-
-## 👨‍💻 Author
-
-**Shrey Sharma**  
-SRM University, KTR Campus  
-
-AI/ML Enthusiast | Developer | Innovator  
-
-GitHub: [@ShreySharma15](https://github.com/ShreySharma15)
+Shrey Sharma · SRM University, KTR Campus
