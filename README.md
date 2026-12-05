@@ -1,4 +1,16 @@
-# Image Tagging AI (Tkinter)
+![Image Tagging · Tkinter original project banner](docs/assets/banner.svg)
+
+# Image Tagging · Tkinter
+
+A desktop TensorFlow interface for selecting a local image and viewing a CIFAR-10 class prediction and confidence.
+
+![Python](docs/assets/badges/python.svg) ![TensorFlow](docs/assets/badges/tensorflow.svg)
+
+![Image Tagging · Tkinter source-based architecture](docs/assets/architecture.svg)
+
+*Diagram reflects the current source, not proposed production infrastructure.*
+
+## Installation and desktop usage
 
 A desktop TensorFlow interface for classifying an uploaded image into one of
 the ten CIFAR-10 classes. The application resizes RGB images to 32×32 and shows
@@ -44,3 +56,11 @@ separate dependency review; the inference script does not import them.
 ## Author
 
 Shrey Sharma · SRM University, KTR Campus
+
+
+A genuine desktop inference screenshot is unavailable because the required external model is absent. The banner is original documentation artwork, not a fabricated app window. No model or dependency was installed for this refresh.
+
+
+## Attribution and verification
+
+Original author credit: Shrey Sharma. Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.
