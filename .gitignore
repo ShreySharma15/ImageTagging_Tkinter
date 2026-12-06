@@ -14,3 +14,12 @@ logs/
 datasets/
 *.csv
 .DS_Store
+
+# Environment files and generated local state
+.env
+.env.*
+!.env.example
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+Thumbs.db
